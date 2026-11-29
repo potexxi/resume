@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage[a4paper, margin=0pt]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{fontawesome5}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\usetikzlibrary{calc,positioning}
+
+% ==============================================================================
+% HARMONISCHE BLAU-TON-IN-TON PALETTE (Dunkelblau & Hell-/Mittelblau)
+% ==============================================================================
+\definecolor{SidebarDark}{HTML}{162638}    % Tiefes Dunkelblau (Navy)
+\definecolor{MintAccent}{HTML}{357CA5}     % Ansprechendes Hell-/Stahlblau (gleiche Farbfamilie)
+\definecolor{SidebarTitle}{HTML}{B8D0E0}   % Helles Eisblau für Sidebar-Titel
+\definecolor{TextBlack}{HTML}{0F1B29}      % Sehr dunkles Marineblau für Fließtext
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ==============================================================================
+% MAKROS FÜR SIDEBAR & HAUPTBEREICH
+% ==============================================================================
+\newcommand{\SidebarSection}[1]{%
+  {\fontsize{11.5pt}{14pt}\selectfont\color{SidebarTitle}\MakeUppercase{#1}}\par
+  \vspace{1.2mm}%
+  {\color{SidebarTitle}\hrule height 0.5pt}%
+  \vspace{4.2mm}%
+}
+
+% Skill-Balken: #1 = Name, #2 = Anteil (0.0 bis 1.0) – Füllung exakt gleich hoch wie Box
+\newcommand{\SkillBar}[2]{%
+  {\fontsize{8pt}{10pt}\selectfont\color{white}#1}\par
+  \vspace{1.5mm}%
+  \begin{tikzpicture}
+    \fill[white] (0, 0) rectangle (50.3mm, 2.0mm);
+    \fill[MintAccent] (0, 0) rectangle ({#2 * 50.3mm}, 2.0mm);
+  \end{tikzpicture}\par
+  \vspace{4.2mm}%
+}
+
+% Rechte Spalte: Mint-Balken-Überschrift (exakt 48.8mm x 5.55mm)
+\newcommand{\MainSection}[1]{%
+  \begin{tikzpicture}
+    \fill[MintAccent] (0,0) rectangle (48.8mm, 5.55mm);
+    \node[anchor=center, white, font=\fontsize{11pt}{13pt}\selectfont\bfseries] at (24.4mm, 2.775mm) {\MakeUppercase{#1}};
+  \end{tikzpicture}\par
+  \vspace{3.8mm}%
+}
+
+% Rechte Spalte: Lebenslauf-Eintrag
+% #1 = Titel (fett), #2 = Zeitraum (rechtsbündig), #3 = Untertitel/Ort (optional), #4 = Beschreibung (optional)
+\newcommand{\CVEntry}[4]{%
+  \noindent
+  \begin{minipage}[t]{\linewidth}
+    {\fontsize{11pt}{14pt}\selectfont\bfseries\color{TextBlack}#1}%
+    \hfill
+    {\fontsize{11pt}{14pt}\selectfont\color{TextBlack}#2}\par
+    \if\relax\detokenize{#3}\relax\else
+      \vspace{1.2mm}%
+      {\fontsize{11pt}{14pt}\selectfont\color{TextBlack}#3}\par
+    \fi
+    \if\relax\detokenize{#4}\relax\else
+      \vspace{1.2mm}%
+      {\fontsize{11pt}{14pt}\selectfont\color{TextBlack}#4}\par
+    \fi
+  \end{minipage}\par
+  \vspace{5.5mm}%
+}
+
+\begin{document}
+
+% ==============================================================================
+% EXAKTES HINTERGRUND-LAYOUT (Sidebar, weißer Ausschnitt, Mint-Box, Foto, Footer)
+% ==============================================================================
+\begin{tikzpicture}[remember picture, overlay]
+  % 1. Dunkle linke Sidebar (#282831), 70.1mm breit über gesamte Höhe
+  \fill[SidebarDark] (current page.north west) rectangle ($(current page.north west) + (70.1mm, -297mm)$);
+
+  % 2. Weißer Ausschnitt im oberen Bereich (überlappt Sidebar ab x=22.4mm)
+  \fill[white] ($(current page.north west) + (22.4mm, -16.8mm)$) rectangle ($(current page.north west) + (189.6mm, -78.6mm)$);
+
+  % 3. Mintfarbene Header-Box (#99C7C7)
+  \fill[MintAccent] ($(current page.north west) + (27.5mm, -25.9mm)$) rectangle ($(current page.north west) + (143.6mm, -71.5mm)$);
+
+  % 4. Name & Kontaktdaten in der Mint-Box
+  \node[anchor=north west, inner sep=0pt, text width=108mm, white] at ($(current page.north west) + (35.5mm, -30.5mm)$) {%
+    {\fontsize{25pt}{28pt}\selectfont\bfseries\MakeUppercase{Maximilian Schreiter}}\par
+    \vspace{4.5mm}%
+    {\fontsize{9.8pt}{14pt}\selectfont
+    \begin{tabular}{@{}c@{\hspace{2.5mm}}l@{}}
+      \faIcon[regular]{envelope} & \href{mailto:maximilian.schreiter@outlook.at}{\color{white}maximilian.schreiter@outlook.at} \\[1.2mm]
+      \faIcon{phone} & +43 664 5738450 \\[1.2mm]
+      \faIcon{home} & Kirlastraße 45, 6840 Götzis \\[1.2mm]
+      \faIcon[regular]{calendar-alt} & 02.08.2010 in Feldkirch, österr. Staatsbürgerschaft \\[1.2mm]
+      \faIcon{github} & \href{https://github.com/potexxi}{\color{white}https://github.com/potexxi}
+    \end{tabular}}%
+  };
+
+  % 5. Bewerbungsfoto oben rechts (foto.jpeg)
+  \node[anchor=north west, inner sep=0pt] at ($(current page.north west) + (156.9mm, -22.7mm)$) {%
+    \IfFileExists{foto.jpeg}{%
+      \includegraphics[width=41mm,height=54mm,keepaspectratio]{foto.jpeg}%
+    }{%
+      \tikz\fill[SidebarDark!20] (0,0) rectangle (41mm, 54mm);%
+    }%
+  };
+
+  % 6. Datum unten links in der Sidebar
+  \node[anchor=south west, inner sep=0pt, white] at ($(current page.south west) + (11.1mm, 5mm)$) {%
+    {\fontsize{8.5pt}{10pt}\selectfont Oktober 2026}%
+  };
+\end{tikzpicture}
+
+% ==============================================================================
+% INHALT: LINKE SIDEBAR & RECHTE HAUPTSPALTE
+% ==============================================================================
+\begin{tikzpicture}[remember picture, overlay]
+  % LINKE SIDEBAR (ab y = 90mm von oben, x = 11.1mm)
+  \node[anchor=north west, inner sep=0pt, text width=50.5mm] at ($(current page.north west) + (11.1mm, -90mm)$) {%
+    \SidebarSection{Computerkenntnisse}
+    \SkillBar{C\#}{0.745}
+    \SkillBar{Python}{0.628}
+    \SkillBar{HTML/CSS/Javascript}{0.418}
+    \SkillBar{Linux/Ubuntu/WSL}{0.381}
+    \SkillBar{Hashicorp Packer/Terraform}{0.429}
+    \SkillBar{Git/Github}{0.592}
+
+    \vspace{7mm}%
+    \SidebarSection{Sprachen}
+    \SkillBar{Deutsch (Muttersprache)}{1.0}
+    \SkillBar{Englisch}{0.712}
+  };
+
+  % RECHTE HAUPTSPALTE (ab y = 84.5mm von oben, x = 80.4mm, Breite 114mm)
+  \node[anchor=north west, inner sep=0pt, text width=114mm] at ($(current page.north west) + (80.4mm, -84.5mm)$) {%
+    \MainSection{Ausbildung}
+    \CVEntry
+      {Gymnasium Unterstufe}
+      {Sept. 2020 – Juli 2024}
+      {Sacre Coeur Riedenburg, Bregenz}
+      {Schwerpunkt auf \textit{Sprachen}, Französisch und Englisch}
+
+    \CVEntry
+      {Höhere Informatik}
+      {seit Sept. 2024}
+      {Bundeslehr- und Versuchsanstalt, Rankweil}
+      {Schwerpunkt auf \textit{Software-} und \textit{Webengineering}}
+
+    \vspace{4mm}%
+    \MainSection{Berufserfahrung}
+    \CVEntry
+      {Ferialer Eurospar}
+      {Aug. 2025 – Sept. 2025}
+      {Kassierer}
+      {}
+
+    \CVEntry
+      {Teilzeitmitarbeiter Eurospar}
+      {seit Sept. 2025}
+      {Kassierer (samstags)}
+      {}
+
+    \CVEntry
+      {Ferialpraktikum bei Hexagon}
+      {Juni 2026 – Aug. 2026}
+      {IaC-Solutions für die IT}
+      {}
+
+    \vspace{4mm}%
+    \MainSection{Freizeit}
+    \begin{itemize}[leftmargin=5mm, itemsep=1.2mm, topsep=0pt, parsep=0pt]
+      \item {\fontsize{11pt}{14pt}\selectfont\color{TextBlack}Judo – UJC Hohenems}
+      \item {\fontsize{11pt}{14pt}\selectfont\color{TextBlack}Judo – 2023/24 Landeskader Vorarlberg}
+      \item {\fontsize{11pt}{14pt}\selectfont\color{TextBlack}Judo – Trainer in der U8/U10}
+      \item {\fontsize{11pt}{14pt}\selectfont\color{TextBlack}Gaming – Server Hosting}
+    \end{itemize}
+  };
+\end{tikzpicture}
+
+\null
+\end{document}
