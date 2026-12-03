@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Ränder definieren den Flussbereich des Anschreibens rechts der Sidebar und unterhalb des Headers
+\usepackage[a4paper, left=54mm, right=22mm, top=64mm, bottom=24mm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{fontawesome5}
+\usepackage[colorlinks=true, urlcolor=MintAccent, linkcolor=MintAccent]{hyperref}
+
+\usetikzlibrary{calc,positioning}
+
+% ==============================================================================
+% HARMONISCHE BLAU-TON-IN-TON PALETTE (identisch zum Lebenslauf)
+% ==============================================================================
+\definecolor{SidebarDark}{HTML}{162638}    % Tiefes Dunkelblau (Navy)
+\definecolor{MintAccent}{HTML}{357CA5}     % Ansprechendes Hell-/Stahlblau (gleiche Farbfamilie)
+\definecolor{SidebarTitle}{HTML}{B8D0E0}   % Helles Eisblau
+\definecolor{TextBlack}{HTML}{0F1B29}      % Sehr dunkles Marineblau für Fließtext
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.8mm}
+
+% ==============================================================================
+% KONFIGURATION (Betreff, Datum, externe Text-Datei)
+% ==============================================================================
+\newcommand{\LetterSubject}{Bewerbung Praktikum Sommer 2027}
+\newcommand{\LetterDate}{Dezember 2026}
+\newcommand{\LetterTextFile}{letter-text.txt}
+
+% Liest den Anschreiben-Text aus einer externen Datei.
+% Sonderzeichen wie #, &, %, $, _ werden dabei automatisch als normaler Text behandelt.
+\newcommand{\InsertLetterText}[1]{%
+  \begingroup
+    \catcode`\#=12
+    \catcode`\&=12
+    \catcode`\%=12
+    \catcode`\$=12
+    \catcode`\_=12
+    \input{#1}%
+  \endgroup
+}
+
+% Tabellenzeile für den Notenüberblick
+\newcommand{\GradeRow}[2]{%
+  \textbf{#1} & #2 \\
+  \noalign{\vskip 1.8mm{\color{TextBlack!30}\hrule height 0.4pt}\vskip 1.8mm}%
+}
+
+\begin{document}
+\color{TextBlack}
+
+% ==============================================================================
+% HINTERGRUND-LAYOUT (Sidebar, Kontakt-Box, Betreff, Datum, Unterschrift)
+% ==============================================================================
+\begin{tikzpicture}[remember picture, overlay]
+  % 1. Dunkle linke Sidebar (SidebarDark), 42mm breit über gesamte Höhe
+  \fill[SidebarDark] (current page.north west) rectangle ($(current page.north west) + (42mm, -297mm)$);
+
+  % 2. Akzentfarbene Kontakt-Box oben rechts (MintAccent)
+  \fill[MintAccent] ($(current page.north east) + (-72mm, 0mm)$) rectangle ($(current page.north east) + (0mm, -46mm)$);
+
+  % 3. Kontaktdaten in der Akzent-Box
+  \node[anchor=north west, inner sep=0pt, white] at ($(current page.north east) + (-66.5mm, -10.5mm)$) {%
+    {\fontsize{9.5pt}{13.5pt}\selectfont
+    \begin{tabular}{@{}c@{\hspace{2.5mm}}l@{}}
+      \faIcon[regular]{envelope} & \href{mailto:maximilian.schreiter@outlook.at}{\color{white}maximilian.schreiter@outlook.at} \\[1.6mm]
+      \faIcon{phone} & +43 664 5738450 \\[1.6mm]
+      \faIcon{home} & Kirlastraße 45, 6840 Götzis \\[1.6mm]
+      \faIcon{github} & \href{https://github.com/potexxi}{\color{white}https://github.com/potexxi}
+    \end{tabular}}%
+  };
+
+  % 4. Betreff / Titel links neben der Kontakt-Box
+  \node[anchor=west, inner sep=0pt, text width=78mm] at ($(current page.north west) + (54mm, -26mm)$) {%
+    {\fontsize{13.5pt}{16.5pt}\selectfont\bfseries\color{TextBlack}\LetterSubject}%
+  };
+
+  % 5. Datum unten links in der Sidebar
+  \node[anchor=south west, inner sep=0pt, white] at ($(current page.south west) + (7mm, 5mm)$) {%
+    {\fontsize{8.5pt}{10pt}\selectfont\LetterDate}%
+  };
+
+  % 6. Optionale Unterschrift unten rechts (falls signature.png/.jpg/.jpeg vorhanden)
+  \node[anchor=south east, inner sep=0pt] at ($(current page.south east) + (-14mm, 8mm)$) {%
+    \IfFileExists{signature.png}{%
+      \includegraphics[height=14mm,keepaspectratio]{signature.png}%
+    }{%
+      \IfFileExists{signature.jpg}{%
+        \includegraphics[height=14mm,keepaspectratio]{signature.jpg}%
+      }{%
+        \IfFileExists{signature.jpeg}{%
+          \includegraphics[height=14mm,keepaspectratio]{signature.jpeg}%
+        }{}%
+      }%
+    }%
+  };
+\end{tikzpicture}
+
+% ==============================================================================
+% PLATZHALTER FÜR DEN ANSCHREIBEN-TEXT (wird aus externer Datei geladen)
+% ==============================================================================
+{\fontsize{11pt}{14.5pt}\selectfont
+  \InsertLetterText{\LetterTextFile}%
+}
+
+% ==============================================================================
+% NOTENÜBERSICHT
+% ==============================================================================
+\vspace{8mm}
+{\fontsize{11pt}{14pt}\selectfont
+  \vspace{10mm}
+  Meine Noten im Überblick:\par
+  \vspace{2mm}
+  \begin{tabular}{@{}p{118mm}@{\hspace{6mm}}r@{}}
+    \noalign{{\color{TextBlack!30}\hrule height 0.4pt}\vskip 1.8mm}%
+    \GradeRow{Netzwerksysteme und Cybersecurity}{1}
+    \GradeRow{Datenbanken und Informationssysteme}{1}
+    \GradeRow{Webprogrammierung}{1}
+    \GradeRow{Mathematik}{2}
+    \GradeRow{Programmieren}{1}
+    \GradeRow{Computerarchitektur und Betriebssysteme}{1}
+  \end{tabular}
+}
+
+\end{document}
